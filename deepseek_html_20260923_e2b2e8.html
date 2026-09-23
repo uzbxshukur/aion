@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AION — The Evolution of Seven Apps</title>
+<meta name="description" content="An interactive retrospective of seven applications, June – September 2026." />
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root {
+  --bg-0: #060607;
+  --bg-1: #0a0a0c;
+  --bg-2: #101012;
+
+  --text-0: #eef0f4;
+  --text-1: #a2a6ae;
+  --text-2: #5f636b;
+  --text-3: #363a41;
+
+  --accent: #5c9dff;
+  --accent-bright: #8bb8ff;
+  --accent-dim: rgba(92, 157, 255, 0.5);
+  --accent-faint: rgba(92, 157, 255, 0.14);
+
+  --line: rgba(255, 255, 255, 0.065);
+  --line-strong: rgba(255, 255, 255, 0.14);
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+          "Segoe UI Variable Display", "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-roll: cubic-bezier(0.22, 1.08, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --header-h: 72px;
+  --timeline-h: 92px;
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-0);
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text-0);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv01", "tnum";
+  letter-spacing: -0.005em;
+}
+
+button {
+  font: inherit; color: inherit; background: none; border: none;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 { font-weight: 400; letter-spacing: -0.02em; }
+::selection { background: rgba(92, 157, 255, 0.32); color: #fff; }
+
+/* ============================================================
+   BACKGROUND
+   ============================================================ */
+.bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--bg-0);
+}
+
+.bg::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(80% 60% at 50% -10%, rgba(92, 157, 255, 0.05) 0%, transparent 60%),
+    radial-gradient(70% 50% at 20% 100%, rgba(30, 34, 44, 0.7) 0%, transparent 70%),
+    radial-gradient(60% 40% at 85% 95%, rgba(24, 28, 38, 0.6) 0%, transparent 70%),
+    linear-gradient(180deg, #08080a 0%, #060607 55%, #050506 100%);
+}
+
+.bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.011) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.011) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 0%, transparent 72%);
+  opacity: 0.55;
+}
+
+.bg-glow {
+  position: fixed; top: -30%; left: 50%;
+  width: 120vw; height: 90vh;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(92, 157, 255, 0.07) 0%, transparent 70%);
+  filter: blur(40px); pointer-events: none; z-index: 0;
+  animation: glowDrift 32s ease-in-out infinite;
+  transition: opacity 1.4s var(--ease), background 1.2s var(--ease);
+  will-change: transform;
+}
+
+.bg-glow.intense {
+  opacity: 1.6;
+  background: radial-gradient(60% 60% at 50% 55%, rgba(92, 157, 255, 0.16) 0%, transparent 70%);
+}
+
+@keyframes glowDrift {
+  0%, 100% { transform: translate(-50%, 0) scale(1); }
+  50%      { transform: translate(-48%, 4%) scale(1.06); }
+}
+
+.grain {
+  position: fixed; inset: 0; z-index: 4; pointer-events: none;
+  opacity: 0.028; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+}
+
+.vignette {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 46%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* ============================================================
+   OPENING
+   ============================================================ */
+.opening {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: var(--bg-0);
+  transition: opacity 0.85s var(--ease), visibility 0.85s;
+}
+
+.opening.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.opening-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  opacity: 0; animation: openingFade 1.5s var(--ease) 0.15s forwards;
+}
+
+@keyframes openingFade { to { opacity: 1; } }
+
+.opening-mark {
+  font-size: clamp(38px, 7vw, 62px);
+  font-weight: 100; letter-spacing: 0.42em;
+  color: var(--text-0); padding-left: 0.42em;
+  line-height: 1; display: flex; user-select: none;
+}
+
+.opening-mark span {
+  display: inline-block; opacity: 0;
+  transform: translateY(14px); filter: blur(6px);
+  animation: letterRise 1.1s var(--ease) forwards;
+  animation-delay: calc(0.35s + var(--i) * 0.12s);
+}
+
+@keyframes letterRise {
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.opening-sub {
+  font-size: clamp(10px, 1.6vw, 12px);
+  letter-spacing: 0.36em; text-transform: uppercase;
+  color: var(--text-1); opacity: 0;
+  animation: openingFade 1s var(--ease) 1s forwards;
+  white-space: nowrap; padding-left: 0.36em;
+}
+
+.opening-period {
+  font-size: 10px; letter-spacing: 0.42em; text-transform: uppercase;
+  color: var(--text-2); opacity: 0;
+  animation: openingFade 1s var(--ease) 1.2s forwards;
+  white-space: nowrap; padding-left: 0.42em; margin-top: 4px;
+}
+
+/* ============================================================
+   SHELL
+   ============================================================ */
+.shell {
+  position: fixed; inset: 0; z-index: 1;
+  display: grid;
+  grid-template-rows: var(--header-h) 1fr var(--timeline-h);
+  height: 100vh; height: 100dvh;
+  opacity: 0;
+  transition: opacity 1s var(--ease);
+}
+
+.shell.ready { opacity: 1; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(16px, 3vw, 40px);
+  gap: 16px; z-index: 20;
+}
+
+.brand { display: flex; align-items: baseline; gap: 10px; user-select: none; }
+
+.brand-mark {
+  font-size: 13px; font-weight: 400; letter-spacing: 0.42em;
+  color: var(--text-0); padding-left: 0.42em; position: relative;
+}
+
+.brand-sep { color: var(--text-3); font-size: 12px; }
+
+.brand-sub {
+  font-size: 10px; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--text-2);
+}
+
+.header-nav { display: flex; gap: 4px; }
+
+.nav-btn {
+  position: relative;
+  font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-1); padding: 8px 14px; border-radius: 6px;
+  transition: color 0.35s var(--ease), background 0.35s var(--ease);
+}
+
+.nav-btn:hover { color: var(--text-0); background: rgba(255, 255, 255, 0.035); }
+.nav-btn.active { color: var(--text-0); }
+
+.nav-btn.active::after {
+  content: ''; position: absolute;
+  left: 14px; right: 14px; bottom: 3px; height: 1px;
+  background: var(--accent); opacity: 0.85;
+  animation: navUnderline 0.4s var(--ease);
+}
+
+@keyframes navUnderline {
+  from { transform: scaleX(0); transform-origin: center; }
+  to   { transform: scaleX(1); transform-origin: center; }
+}
+
+/* ============================================================
+   STAGE
+   ============================================================ */
+.stage { position: relative; overflow: hidden; }
+
+.stage.view-scroll {
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.stage.view-scroll::-webkit-scrollbar { width: 6px; }
+.stage.view-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08); border-radius: 3px;
+}
+
+.stage-slot { position: absolute; inset: 0; contain: layout paint; }
+
+.sweep {
+  position: absolute; inset: 0; overflow: hidden;
+  pointer-events: none; z-index: 8;
+}
+
+.sweep::before {
+  content: ''; position: absolute;
+  top: -20%; left: -60%; width: 50%; height: 140%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(92, 157, 255, 0.03) 35%,
+    rgba(180, 210, 255, 0.11) 50%,
+    rgba(92, 157, 255, 0.03) 65%,
+    transparent 100%);
+  transform: skewX(-12deg); opacity: 0;
+  will-change: transform, opacity;
+}
+
+.sweep.run::before { animation: sweepRun 1.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes sweepRun {
+  0%   { transform: skewX(-12deg) translateX(0);    opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: skewX(-12deg) translateX(340%); opacity: 0; }
+}
+
+/* ============================================================
+   SLIDE
+   ============================================================ */
+.slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 3vh clamp(20px, 5vw, 72px);
+  transition:
+    transform 0.78s var(--ease),
+    opacity 0.78s var(--ease),
+    filter 0.78s var(--ease);
+  will-change: transform, opacity, filter;
+  overflow: hidden;
+}
+
+.slide[data-state="entering"][data-enter="right"] {
+  transform: translateX(56px); opacity: 0; filter: blur(8px);
+}
+.slide[data-state="entering"][data-enter="left"] {
+  transform: translateX(-56px); opacity: 0; filter: blur(8px);
+}
+
+.slide[data-state="exiting"][data-exit="left"] {
+  transform: translateX(-38px); opacity: 0; filter: blur(7px); pointer-events: none;
+}
+.slide[data-state="exiting"][data-exit="right"] {
+  transform: translateX(38px); opacity: 0; filter: blur(7px); pointer-events: none;
+}
+
+/* stagger */
+.slide .hero-rule,
+.slide .hero-title,
+.slide .hero-period,
+.slide .hero-overview,
+.slide .hero-block,
+.slide .evolution-strip,
+.slide .vt-header,
+.slide .vt-month,
+.slide .vt-note,
+.slide .vs-header,
+.slide .vs-network,
+.slide .vs-conclusion,
+.slide .vs-quote {
+  opacity: 0; transform: translateY(16px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide[data-state="entered"] .hero-rule       { opacity: 1; transform: none; transition-delay: 0.14s; }
+.slide[data-state="entered"] .hero-title      { opacity: 1; transform: none; transition-delay: 0.19s; }
+.slide[data-state="entered"] .hero-period     { opacity: 1; transform: none; transition-delay: 0.27s; }
+.slide[data-state="entered"] .hero-overview   { opacity: 1; transform: none; transition-delay: 0.33s; }
+.slide[data-state="entered"] .hero-block:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.41s; }
+.slide[data-state="entered"] .hero-block:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.49s; }
+.slide[data-state="entered"] .evolution-strip { opacity: 1; transform: none; transition-delay: 0.57s; }
+
+.slide[data-state="entered"] .vt-header       { opacity: 1; transform: none; transition-delay: 0.08s; }
+.slide[data-state="entered"] .vt-month:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.18s; }
+.slide[data-state="entered"] .vt-month:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.26s; }
+.slide[data-state="entered"] .vt-month:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.34s; }
+.slide[data-state="entered"] .vt-month:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.42s; }
+.slide[data-state="entered"] .vt-note         { opacity: 1; transform: none; transition-delay: 0.54s; }
+
+.slide[data-state="entered"] .vs-header       { opacity: 1; transform: none; transition-delay: 0.08s; }
+.slide[data-state="entered"] .vs-network      { opacity: 1; transform: none; transition-delay: 0.18s; }
+.slide[data-state="entered"] .vs-conclusion   { opacity: 1; transform: none; transition-delay: 0.6s; }
+.slide[data-state="entered"] .vs-quote        { opacity: 1; transform: none; transition-delay: 0.82s; }
+
+/* ============================================================
+   APP SLIDE
+   ============================================================ */
+.slide-inner {
+  width: 100%; max-width: 1280px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  gap: clamp(28px, 4.5vh, 56px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.hero-left { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- ROLLING NUMBER (odometer) ---------- */
+.hero-num {
+  display: flex;
+  align-items: flex-start;
+  font-size: clamp(108px, 15vw, 240px);
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: 0;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(238, 240, 244, 0.34);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  height: 1em;
+  transition: -webkit-text-stroke-color 0.8s var(--ease);
+  will-change: transform;
+}
+
+.slide.is-hub .hero-num {
+  -webkit-text-stroke-color: rgba(92, 157, 255, 0.62);
+}
+
+.num-digit {
+  position: relative;
+  height: 1em;
+  overflow: hidden;
+  display: inline-flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.num-digit:first-child { margin-right: -0.02em; }
+
+.num-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1.05s var(--ease-roll);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.num-strip > span {
+  height: 1em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.hero-rule {
+  width: 44px; height: 1px;
+  background: var(--accent); opacity: 0.75; margin-top: 4px;
+}
+
+.hero-title {
+  font-size: clamp(26px, 3.1vw, 48px);
+  font-weight: 300; letter-spacing: -0.024em;
+  line-height: 1.08; color: var(--text-0); margin-top: 6px;
+}
+
+.hero-period {
+  font-size: 11.5px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--text-2);
+  margin-top: 4px;
+}
+
+.hero-right {
+  display: flex; flex-direction: column;
+  gap: clamp(24px, 3vh, 36px);
+}
+
+.hero-overview {
+  font-size: clamp(15px, 1.5vw, 17.5px);
+  line-height: 1.7; color: var(--text-1);
+  font-weight: 300; letter-spacing: -0.003em;
+  max-width: 62ch;
+}
+
+.hero-blocks {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 28px; padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.hero-block { display: flex; flex-direction: column; gap: 10px; }
+
+.hero-block-label {
+  font-size: 9.5px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--text-2);
+}
+
+.hero-block-text {
+  font-size: 13.5px; line-height: 1.7;
+  color: var(--text-1); font-weight: 300;
+}
+
+.evolution-strip {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 14px; padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.evolution-label {
+  font-size: 9.5px; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--text-2); margin-right: 6px;
+}
+
+.evolution-from {
+  color: var(--text-2); padding: 5px 13px;
+  border: 1px solid var(--line); border-radius: 999px;
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.evolution-from:hover { color: var(--text-1); border-color: var(--line-strong); }
+
+.evolution-arrow {
+  color: var(--accent); opacity: 0.7; font-size: 14px;
+  animation: arrowShift 3.2s ease-in-out infinite;
+}
+
+@keyframes arrowShift {
+  0%, 100% { transform: translateX(0); opacity: 0.55; }
+  50%      { transform: translateX(3px); opacity: 0.95; }
+}
+
+.evolution-to {
+  color: var(--text-0); padding: 5px 13px;
+  border: 1px solid rgba(92, 157, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(92, 157, 255, 0.05);
+}
+
+/* ============================================================
+   TIMELINE VIEW
+   ============================================================ */
+.slide[data-view="timeline"] .slide-inner,
+.slide[data-view="summary"] .slide-inner {
+  max-width: 900px;
+  padding-top: 3vh; padding-bottom: 3vh;
+  justify-content: flex-start;
+}
+
+.vt-header {
+  display: flex; flex-direction: column; gap: 12px;
+  margin-bottom: 40px;
+}
+
+.vt-eyebrow {
+  font-size: 10px; letter-spacing: 0.34em;
+  text-transform: uppercase; color: var(--text-2);
+}
+
+.vt-title {
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 300; letter-spacing: -0.02em;
+  color: var(--text-0); line-height: 1.15;
+}
+
+.vt-sub {
+  font-size: 14px; line-height: 1.7;
+  color: var(--text-1); font-weight: 300; max-width: 58ch;
+}
+
+.vt-months {
+  position: relative; display: flex;
+  flex-direction: column; padding-left: 22px;
+}
+
+.vt-months::before {
+  content: ''; position: absolute;
+  left: 3px; top: 10px; bottom: 10px; width: 1px;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    var(--line) 12%, var(--line) 88%,
+    rgba(255, 255, 255, 0.03) 100%);
+}
+
+.vt-month { position: relative; padding: 22px 0; }
+
+.vt-month::before {
+  content: ''; position: absolute;
+  left: -22px; top: 30px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--bg-0); border: 1px solid var(--text-3);
+  transition: border-color 0.5s var(--ease),
+              background 0.5s var(--ease),
+              box-shadow 0.5s var(--ease);
+}
+
+.vt-month.is-hub::before {
+  border-color: var(--accent); background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(92, 157, 255, 0.14), 0 0 20px rgba(92, 157, 255, 0.4);
+  width: 9px; height: 9px; left: -23px;
+  animation: monthPulse 3s ease-in-out infinite;
+}
+
+@keyframes monthPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(92, 157, 255, 0.14), 0 0 20px rgba(92, 157, 255, 0.4); }
+  50%      { box-shadow: 0 0 0 7px rgba(92, 157, 255, 0.06), 0 0 30px rgba(92, 157, 255, 0.6); }
+}
+
+.vt-month-label {
+  font-size: 10px; letter-spacing: 0.32em;
+  text-transform: uppercase; color: var(--text-2);
+  margin-bottom: 14px;
+}
+
+.vt-month.is-hub .vt-month-label { color: var(--accent); opacity: 0.9; }
+
+.vt-month-nodes { display: flex; flex-direction: column; gap: 8px; }
+
+.vt-node {
+  position: relative; display: flex; align-items: baseline; gap: 14px;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.018);
+  border: 1px solid var(--line); border-radius: 10px;
+  text-align: left;
+  transition: background 0.35s var(--ease),
+              border-color 0.35s var(--ease),
+              transform 0.35s var(--ease);
+  color: var(--text-0); font-size: 14px;
+  letter-spacing: -0.005em; font-weight: 300;
+  overflow: hidden;
+}
+
+.vt-node::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 12% 50%, rgba(92, 157, 255, 0.11) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.vt-node:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line-strong);
+  transform: translateX(3px);
+}
+.vt-node:hover::before { opacity: 1; }
+
+.vt-node-num {
+  font-size: 11px; letter-spacing: 0.14em;
+  color: var(--text-2); font-variant-numeric: tabular-nums;
+  transition: color 0.35s var(--ease); position: relative;
+}
+.vt-node:hover .vt-node-num { color: var(--accent); }
+
+.vt-node-hub {
+  background: rgba(92, 157, 255, 0.055);
+  border-color: rgba(92, 157, 255, 0.28);
+}
+.vt-node-hub:hover {
+  background: rgba(92, 157, 255, 0.09);
+  border-color: rgba(92, 157, 255, 0.45);
+}
+.vt-node-hub .vt-node-num { color: var(--accent); opacity: 0.85; }
+
+.vt-note {
+  margin-top: 34px; padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; line-height: 1.7;
+  color: var(--text-2); font-style: italic; max-width: 60ch;
+}
+
+/* ============================================================
+   SUMMARY VIEW — constellation
+   ============================================================ */
+.slide[data-view="summary"] { padding-top: 1.5vh; padding-bottom: 1.5vh; }
+
+.summary-wrap {
+  width: 100%; max-width: 1000px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  gap: clamp(22px, 3.2vh, 40px);
+  align-items: center;
+}
+
+.vs-header {
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center; gap: 10px;
+}
+
+.vs-eyebrow {
+  font-size: 10px; letter-spacing: 0.36em;
+  text-transform: uppercase; color: var(--text-2);
+}
+
+.vs-title {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 300; letter-spacing: -0.022em;
+  line-height: 1.12; color: var(--text-0);
+}
+
+.vs-title em { font-style: normal; color: var(--accent); opacity: 0.95; }
+
+.vs-network {
+  position: relative; width: 100%; max-width: 780px;
+  aspect-ratio: 780 / 400; margin: 0 auto;
+}
+
+.vs-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: visible; pointer-events: none;
+}
+
+.vs-line {
+  stroke: rgba(92, 157, 255, 0.28); stroke-width: 1;
+  fill: none; stroke-linecap: round;
+  stroke-dasharray: 800; stroke-dashoffset: 800;
+  transition: stroke-dashoffset 1.1s var(--ease-out);
+}
+
+.vs-line.hub { stroke: rgba(92, 157, 255, 0.5); stroke-width: 1.2; }
+
+.slide[data-state="entered"] .vs-line { animation: lineDraw 1.2s var(--ease-out) forwards; }
+.slide[data-state="entered"] .vs-line[data-delay="1"] { animation-delay: 0.35s; }
+.slide[data-state="entered"] .vs-line[data-delay="2"] { animation-delay: 0.42s; }
+.slide[data-state="entered"] .vs-line[data-delay="3"] { animation-delay: 0.52s; }
+.slide[data-state="entered"] .vs-line[data-delay="4"] { animation-delay: 0.62s; }
+.slide[data-state="entered"] .vs-line[data-delay="5"] { animation-delay: 0.72s; }
+.slide[data-state="entered"] .vs-line[data-delay="6"] { animation-delay: 0.82s; }
+.slide[data-state="entered"] .vs-line[data-delay="7"] { animation-delay: 0.92s; }
+.slide[data-state="entered"] .vs-line[data-delay="8"] { animation-delay: 1.02s; }
+.slide[data-state="entered"] .vs-line[data-delay="9"] { animation-delay: 1.12s; }
+
+@keyframes lineDraw { to { stroke-dashoffset: 0; } }
+
+.vs-halo {
+  fill: none; stroke: rgba(92, 157, 255, 0.16);
+  stroke-width: 1; opacity: 0;
+  animation: haloFade 4s ease-in-out infinite;
+  transform-origin: 390px 200px;
+}
+
+@keyframes haloFade {
+  0%, 100% { opacity: 0; transform: scale(0.92); }
+  50%      { opacity: 0.9; transform: scale(1.05); }
+}
+
+.vs-node {
+  position: absolute; left: var(--x); top: var(--y);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 0; background: none; border: none;
+  color: var(--text-0); white-space: nowrap;
+  transition: opacity 0.7s var(--ease),
+              transform 0.7s var(--ease),
+              filter 0.7s var(--ease);
+  filter: blur(4px); cursor: pointer;
+}
+
+.slide[data-state="entered"] .vs-node {
+  opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0);
+}
+
+.slide[data-state="entered"] .vs-node[data-i="0"] { transition-delay: 0.24s; }
+.slide[data-state="entered"] .vs-node[data-i="1"] { transition-delay: 0.32s; }
+.slide[data-state="entered"] .vs-node[data-i="2"] { transition-delay: 0.40s; }
+.slide[data-state="entered"] .vs-node[data-i="3"] { transition-delay: 0.52s; }
+.slide[data-state="entered"] .vs-node[data-i="4"] { transition-delay: 0.66s; }
+.slide[data-state="entered"] .vs-node[data-i="5"] { transition-delay: 0.74s; }
+.slide[data-state="entered"] .vs-node[data-i="6"] { transition-delay: 0.82s; }
+
+.vs-node-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg-0); border: 1.5px solid rgba(238, 240, 244, 0.4);
+  transition: transform 0.35s var(--ease),
+              border-color 0.35s var(--ease),
+              background 0.35s var(--ease),
+              box-shadow 0.35s var(--ease);
+  position: relative;
+}
+
+.vs-node-dot::after {
+  content: ''; position: absolute; inset: -6px;
+  border-radius: 50%; border: 1px solid rgba(92, 157, 255, 0);
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.vs-node:hover .vs-node-dot {
+  background: var(--accent); border-color: var(--accent-bright);
+  transform: scale(1.35);
+  box-shadow: 0 0 20px rgba(92, 157, 255, 0.7);
+}
+
+.vs-node:hover .vs-node-dot::after {
+  border-color: rgba(92, 157, 255, 0.4); transform: scale(1);
+}
+
+.vs-node-num {
+  font-size: 10px; letter-spacing: 0.2em;
+  color: var(--text-2); font-variant-numeric: tabular-nums;
+  transition: color 0.35s var(--ease);
+}
+
+.vs-node:hover .vs-node-num { color: var(--accent-bright); }
+
+.vs-node-label {
+  font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text-2);
+  transition: color 0.35s var(--ease);
+}
+
+.vs-node:hover .vs-node-label { color: var(--text-0); }
+
+.vs-node.hub .vs-node-dot {
+  width: 18px; height: 18px;
+  border-color: var(--accent); background: var(--accent);
+  box-shadow: 0 0 26px rgba(92, 157, 255, 0.65), 0 0 50px rgba(92, 157, 255, 0.3);
+  animation: hubPulse 3.2s ease-in-out infinite;
+}
+
+.vs-node.hub .vs-node-dot::before {
+  content: ''; position: absolute; inset: -14px;
+  border-radius: 50%; border: 1px solid rgba(92, 157, 255, 0.3);
+  animation: hubRing 3.2s ease-in-out infinite;
+}
+
+@keyframes hubPulse {
+  0%, 100% { box-shadow: 0 0 26px rgba(92, 157, 255, 0.65), 0 0 50px rgba(92, 157, 255, 0.3); }
+  50%      { box-shadow: 0 0 40px rgba(92, 157, 255, 0.9), 0 0 70px rgba(92, 157, 255, 0.45); }
+}
+
+@keyframes hubRing {
+  0%   { transform: scale(0.85); opacity: 0.7; }
+  50%  { transform: scale(1.15); opacity: 0.15; }
+  100% { transform: scale(0.85); opacity: 0.7; }
+}
+
+.vs-node.hub .vs-node-num { color: var(--accent-bright); font-size: 11px; opacity: 1; }
+.vs-node.hub .vs-node-label { color: var(--text-0); font-size: 11.5px; letter-spacing: 0.18em; }
+
+.vs-conclusion {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 20px; width: 100%; max-width: 820px;
+  padding-top: 24px; border-top: 1px solid var(--line);
+}
+
+.vs-point { display: flex; flex-direction: column; gap: 6px; }
+
+.vs-month {
+  font-size: 9.5px; letter-spacing: 0.32em;
+  text-transform: uppercase; color: var(--accent); opacity: 0.9;
+}
+
+.vs-point-text {
+  font-size: 12.5px; line-height: 1.6;
+  color: var(--text-1); font-weight: 300;
+}
+
+.vs-quote {
+  text-align: center;
+  font-size: clamp(15px, 1.8vw, 20px);
+  font-weight: 300; line-height: 1.65;
+  color: var(--text-0); letter-spacing: -0.008em;
+  max-width: 46ch; margin: 4px auto 0; padding-top: 8px;
+  position: relative;
+}
+
+.vs-quote::before {
+  content: ''; position: absolute;
+  top: -6px; left: 50%; width: 36px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: translateX(-50%); opacity: 0.7;
+}
+
+.vs-quote em {
+  font-style: normal; color: var(--accent-bright);
+  text-shadow: 0 0 24px rgba(92, 157, 255, 0.35);
+  position: relative;
+}
+
+.vs-quote em::after {
+  content: ''; position: absolute; inset: -4px -6px;
+  background: radial-gradient(circle, rgba(92, 157, 255, 0.18) 0%, transparent 70%);
+  filter: blur(12px); z-index: -1;
+  animation: quoteGlow 3.4s ease-in-out infinite;
+}
+
+@keyframes quoteGlow {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+.vs-quote-line {
+  display: block; opacity: 0; transform: translateY(8px);
+  animation: quoteLineIn 1.1s var(--ease-out) forwards;
+}
+
+.slide[data-state="entered"] .vs-quote-line:nth-child(1) { animation-delay: 0.85s; }
+.slide[data-state="entered"] .vs-quote-line:nth-child(2) { animation-delay: 1.1s; }
+
+@keyframes quoteLineIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline {
+  position: relative; z-index: 10; display: flex; align-items: center;
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.timeline.hidden {
+  opacity: 0; transform: translateY(20px); pointer-events: none;
+}
+
+.timeline-track {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 72px);
+  height: 100%; gap: 4px;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+
+.timeline-track::-webkit-scrollbar { display: none; }
+
+.tl-rail, .tl-fill {
+  position: absolute; top: 50%; height: 1px;
+  transform: translateY(-50%); pointer-events: none;
+}
+
+.tl-rail {
+  left: var(--rail-left, 60px); right: var(--rail-right, 60px);
+  background: var(--line);
+}
+
+.tl-fill {
+  left: var(--rail-left, 60px); width: 0;
+  background: linear-gradient(90deg,
+    rgba(92, 157, 255, 0.1) 0%,
+    rgba(92, 157, 255, 0.55) 60%,
+    var(--accent) 100%);
+  box-shadow: 0 0 12px rgba(92, 157, 255, 0.45);
+  transition: width 0.95s var(--ease);
+  border-radius: 0 1px 1px 0;
+}
+
+.tl-node {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 10px 12px; min-width: 60px;
+  color: var(--text-2);
+  transition: color 0.4s var(--ease), transform 0.4s var(--ease);
+  z-index: 1;
+}
+
+.tl-node:hover { color: var(--text-1); transform: translateY(-1px); }
+.tl-node.visited { color: var(--text-1); }
+.tl-node.active { color: var(--text-0); transform: scale(1.08); }
+
+.tl-num {
+  font-size: 12px; font-weight: 400;
+  letter-spacing: 0.16em; font-variant-numeric: tabular-nums;
+  position: relative;
+  transition: color 0.4s var(--ease);
+}
+
+.tl-node.active .tl-num { color: var(--text-0); }
+
+.tl-node.active .tl-num::after {
+  content: ''; position: absolute;
+  left: 50%; bottom: -8px;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 8px var(--accent);
+  transform: translateX(-50%);
+  animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(0.9); }
+  50%      { opacity: 1; transform: translateX(-50%) scale(1.35); }
+}
+
+.tl-name {
+  font-size: 9.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; opacity: 0.75;
+  white-space: nowrap;
+  transition: opacity 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+.tl-node.active .tl-name { opacity: 1; color: var(--accent); }
+
+/* ============================================================
+   RESPONSIVE — TABLET
+   ============================================================ */
+@media (max-width: 900px) {
+  :root { --header-h: 60px; --timeline-h: 84px; }
+
+  .brand-sub, .brand-sep { display: none; }
+
+  .hero { grid-template-columns: 1fr; gap: 26px; }
+  .hero-num { font-size: clamp(84px, 20vw, 150px); }
+  .hero-blocks { grid-template-columns: 1fr; gap: 20px; }
+
+  .slide[data-view="timeline"] .slide-inner,
+  .slide[data-view="summary"] .slide-inner { padding-top: 1vh; }
+
+  .vs-conclusion { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+
+/* ============================================================
+   RESPONSIVE — PHONE (more compact)
+   ============================================================ */
+@media (max-width: 640px) {
+  :root { --header-h: 52px; --timeline-h: 72px; }
+
+  .header { padding: 0 14px; gap: 10px; }
+  .brand-mark { font-size: 11.5px; letter-spacing: 0.34em; padding-left: 0.34em; }
+  .nav-btn { padding: 6px 9px; font-size: 10px; letter-spacing: 0.08em; }
+
+  .slide { padding: 1.6vh 16px; }
+  .slide-inner { gap: 18px; }
+
+  /* Rolling number scales down proportionally */
+  .hero-num {
+    font-size: clamp(64px, 19vw, 108px);
+    -webkit-text-stroke-width: 1.2px;
+    height: 1em;
+  }
+
+  .hero-left { gap: 8px; }
+  .hero-rule { width: 32px; }
+  .hero-title { font-size: clamp(20px, 6.2vw, 28px); letter-spacing: -0.02em; margin-top: 4px; }
+  .hero-period { font-size: 10px; letter-spacing: 0.26em; }
+
+  .hero-overview { font-size: 14px; line-height: 1.6; }
+
+  .hero-blocks {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 18px;
+  }
+  .hero-block { gap: 6px; }
+  .hero-block-label { font-size: 9px; letter-spacing: 0.24em; }
+  .hero-block-text { font-size: 12.5px; line-height: 1.6; }
+
+  .evolution-strip { gap: 8px; padding-top: 14px; font-size: 11.5px; }
+  .evolution-from, .evolution-to { font-size: 11px; padding: 4px 10px; }
+  .evolution-label { display: none; }
+
+  /* Timeline */
+  .timeline-track { padding: 0 12px; gap: 2px; }
+  .tl-name { display: none; }
+  .tl-node { min-width: 36px; padding: 8px 4px; }
+  .tl-num { font-size: 12.5px; letter-spacing: 0.1em; }
+
+  /* Timeline view */
+  .vt-header { gap: 8px; margin-bottom: 26px; }
+  .vt-title { font-size: 22px; }
+  .vt-sub { font-size: 13px; line-height: 1.6; }
+  .vt-months { padding-left: 20px; }
+  .vt-month { padding: 16px 0; }
+  .vt-month::before { left: -20px; top: 24px; }
+  .vt-month.is-hub::before { left: -21px; }
+  .vt-month-label { font-size: 9.5px; margin-bottom: 10px; letter-spacing: 0.26em; }
+  .vt-node { padding: 10px 14px; font-size: 13px; gap: 12px; }
+  .vt-node-num { font-size: 10px; }
+  .vt-note { margin-top: 26px; padding-top: 18px; font-size: 11.5px; }
+
+  /* Summary */
+  .summary-wrap { gap: 16px; }
+  .vs-header { gap: 6px; }
+  .vs-title { font-size: 22px; }
+  .vs-node-label { font-size: 9px; letter-spacing: 0.1em; }
+  .vs-node-num { font-size: 9px; letter-spacing: 0.14em; }
+  .vs-node-dot { width: 10px; height: 10px; }
+  .vs-node.hub .vs-node-dot { width: 15px; height: 15px; }
+  .vs-node.hub .vs-node-label { font-size: 10px; }
+  .vs-node.hub .vs-node-num { font-size: 10px; }
+
+  .vs-conclusion { grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 18px; }
+  .vs-point-text { font-size: 12px; }
+  .vs-quote { font-size: 14.5px; padding-top: 6px; }
+}
+
+@media (max-width: 380px) {
+  .hero-num { font-size: clamp(58px, 18vw, 92px); }
+  .hero-title { font-size: 19px; }
+  .vs-node-label { display: none; }
+  .vs-conclusion { grid-template-columns: 1fr; }
+  .tl-node { min-width: 30px; padding: 8px 2px; }
+}
+
+@media (max-height: 640px) and (max-width: 900px) {
+  .stage { overflow-y: auto; }
+  .slide { position: relative; inset: auto; min-height: 100%; padding-top: 16px; padding-bottom: 24px; }
+  .stage-slot { position: relative; inset: auto; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain, .sweep { display: none; }
+  .bg-glow { animation: none; }
+  .opening-mark span, .opening-sub, .opening-period, .opening-inner {
+    opacity: 1; transform: none; filter: none; animation: none;
+  }
+  .evolution-arrow { animation: none; }
+  .tl-node.active .tl-num::after { animation: none; }
+  .vt-month.is-hub::before { animation: none; }
+  .vs-node.hub .vs-node-dot { animation: none; }
+  .vs-node.hub .vs-node-dot::before { animation: none; }
+  .vs-quote em::after { animation: none; }
+  .vs-line { stroke-dashoffset: 0 !important; animation: none !important; }
+  .vs-node { opacity: 1 !important; transform: translate(-50%, -50%) scale(1) !important; filter: none !important; }
+  .vs-quote-line { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .slide [class*="hero-"], .slide [class*="vt-"], .slide [class*="vs-"] {
+    opacity: 1 !important; transform: none !important;
+  }
+  .num-strip { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg" aria-hidden="true"></div>
+<div class="bg-glow" id="bgGlow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- Opening -->
+<div class="opening" id="opening" role="dialog" aria-label="Introduction">
+  <div class="opening-inner">
+    <div class="opening-mark" aria-label="AION">
+      <span style="--i:0">A</span>
+      <span style="--i:1">I</span>
+      <span style="--i:2">O</span>
+      <span style="--i:3">N</span>
+    </div>
+    <div class="opening-sub">The Evolution of Seven Apps</div>
+    <div class="opening-period">June — September 2026</div>
+  </div>
+</div>
+
+<!-- Shell -->
+<div class="shell" id="shell">
+  <header class="header">
+    <div class="brand">
+      <span class="brand-mark">AION</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">Seven Apps</span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn" id="navTimeline">Timeline</button>
+      <button class="nav-btn" id="navSummary">Summary</button>
+    </nav>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="sweep" id="sweep" aria-hidden="true"></div>
+    <div class="stage-slot" id="stageSlot"></div>
+  </main>
+
+  <nav class="timeline" id="timeline" aria-label="Application timeline">
+    <div class="timeline-track" id="tlTrack">
+      <div class="tl-rail"></div>
+      <div class="tl-fill" id="tlFill"></div>
+    </div>
+  </nav>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const APPS = [
+  {
+    number: 1, name: 'IELTS Speaking', short: 'IELTS', period: 'June 2026',
+    overview: 'An IELTS Speaking practice application focused on speaking questions, vocabulary, collocations, idioms, and structured practice.',
+    built: 'The core idea was a focused practice workflow — structured speaking prompts, targeted vocabulary, collocations and idioms, and a repeatable routine a learner could return to daily.',
+    mattered: 'This was the first major step toward building useful educational software rather than simply experimenting with code. It established the pattern everything else would build on: pick a real learning need, and build a tool around it.',
+    evolution: { from: 'Education tool', to: 'Interactive application' }
+  },
+  {
+    number: 2, name: 'Learning Games', short: 'Games', period: 'Mid-June 2026',
+    overview: 'The next iteration moved beyond a single educational workflow into interactive learning games.',
+    built: 'Instead of a linear practice flow, the focus shifted to game mechanics — challenges, feedback loops, and interaction as the primary learning surface.',
+    mattered: 'The focus shifted toward engagement. It reframed learning as something the user does, not something that is delivered to them.',
+    evolution: { from: 'Educational tool', to: 'Interactive system' }
+  },
+  {
+    number: 3, name: 'Mother Tongue', short: 'Tongue', period: 'Mid-July 2026',
+    overview: 'An educational application centered around the Uzbek language and the mother-tongue learning experience.',
+    built: 'The same learning patterns developed for English were applied to a new subject — the mother tongue — with its own vocabulary, structure and progression.',
+    mattered: 'The project expanded beyond English learning. For the first time, the work was not tied to one language or one subject.',
+    evolution: { from: 'Single-subject learning', to: 'Broader educational ecosystem' }
+  },
+  {
+    number: 4, name: 'AION Workspace', short: 'AION', period: 'Beginning of August 2026', featured: true,
+    overview: 'AION became the workspace and ecosystem concept that could connect the growing collection of applications.',
+    built: 'The central idea was a unified workspace — a place where separate tools could share an identity, a visual language, and eventually a common structure.',
+    mattered: 'This was the major conceptual turning point. The work stopped being a set of individual apps and started being a system of them.',
+    evolution: { from: 'Collection of projects', to: 'Ecosystem' }
+  },
+  {
+    number: 5, name: 'CARIO', short: 'CARIO', period: 'Beginning–mid September 2026',
+    overview: 'A learning-game direction combining educational concepts with interactive game experiences.',
+    built: 'CARIO took the game-oriented approach further, treating play as a serious vehicle for learning rather than as a wrapper around it.',
+    mattered: 'The ecosystem expanded into more playful and interactive experiences — a different register than the earlier, more structured tools.',
+    evolution: { from: 'Workspace', to: 'Diverse product ecosystem' }
+  },
+  {
+    number: 6, name: 'Turan', short: 'Turan', period: 'Beginning–mid September 2026',
+    overview: "An interactive historical project focused on Uzbekistan's history, geography, cities, and historical eras.",
+    built: 'The project moved into cultural and historical storytelling — presenting Uzbek history, geography, cities and eras as something to explore rather than to memorise.',
+    mattered: 'The projects began expanding into cultural and historical storytelling. Learning was no longer only about language or skills.',
+    evolution: { from: 'Educational interaction', to: 'Interactive cultural experience' }
+  },
+  {
+    number: 7, name: 'Vatan', short: 'Vatan', period: 'Beginning–mid September 2026',
+    overview: 'A school-oriented project developed as part of the broader project ecosystem.',
+    built: 'Vatan was built for the school context — a different audience, a different setting, and a different kind of use than the earlier personal tools.',
+    mattered: 'By this stage, the projects were no longer confined to one subject or one type of application. The work had become multi-domain by default.',
+    evolution: { from: 'Individual experiments', to: 'Multi-domain ecosystem' }
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  index: 0,
+  view: 'app',
+  visited: new Set([0]),
+  busy: false
+};
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============================================================
+   DOM
+   ============================================================ */
+const els = {
+  opening: document.getElementById('opening'),
+  shell: document.getElementById('shell'),
+  stage: document.getElementById('stage'),
+  stageSlot: document.getElementById('stageSlot'),
+  sweep: document.getElementById('sweep'),
+  timeline: document.getElementById('timeline'),
+  tlTrack: document.getElementById('tlTrack'),
+  tlFill: document.getElementById('tlFill'),
+  navTimeline: document.getElementById('navTimeline'),
+  navSummary: document.getElementById('navSummary'),
+  bgGlow: document.getElementById('bgGlow')
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/** Builds a rolling digit strip. `startDigit` is where the strip
+ *  is positioned on mount, so it can animate to `targetDigit`. */
+function buildNumStrip(startDigit, targetDigit) {
+  const digits = [0,1,2,3,4,5,6,7,8,9];
+  const startY = -(startDigit * 100);
+  const targetY = -(targetDigit * 100);
+  return `
+    <span class="num-digit">
+      <span class="num-strip"
+            data-target="${targetDigit}"
+            style="transform: translateY(${startY}%)">
+        ${digits.map(n => `<span>${n}</span>`).join('')}
+      </span>
+    </span>
+  `;
+}
+
+/* ============================================================
+   SLIDE RENDERERS
+   ============================================================ */
+function renderAppSlide(index, fromIndex = index) {
+  const a = APPS[index];
+  const hubClass = a.featured ? ' is-hub' : '';
+
+  // Odometer: split into tens and units. Only units rolls here.
+  const fromTens = Math.floor(fromIndex / 10);
+  const fromUnits = fromIndex % 10;
+  const toTens = Math.floor(index / 10);
+  const toUnits = index % 10;
+
+  const tensHtml = buildNumStrip(fromTens, toTens);
+  const unitsHtml = buildNumStrip(fromUnits, toUnits);
+
+  return `
+    <div class="slide-inner" data-view="app">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-num" data-parallax="1" aria-label="${String(a.number).padStart(2, '0')}">
+            ${tensHtml}${unitsHtml}
+          </div>
+          <div class="hero-rule"></div>
+          <h1 class="hero-title">${esc(a.name)}</h1>
+          <div class="hero-period">${esc(a.period)}</div>
+        </div>
+        <div class="hero-right">
+          <p class="hero-overview">${esc(a.overview)}</p>
+          <div class="hero-blocks">
+            <div class="hero-block">
+              <div class="hero-block-label">What I built</div>
+              <p class="hero-block-text">${esc(a.built)}</p>
+            </div>
+            <div class="hero-block">
+              <div class="hero-block-label">Why it mattered</div>
+              <p class="hero-block-text">${esc(a.mattered)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="evolution-strip">
+        <span class="evolution-label">Evolution</span>
+        <span class="evolution-from">${esc(a.evolution.from)}</span>
+        <span class="evolution-arrow">→</span>
+        <span class="evolution-to">${esc(a.evolution.to)}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderTimelineSlide() {
+  return `
+    <div class="slide-inner" data-view="timeline">
+      <div class="vt-header">
+        <div class="vt-eyebrow">Chronology</div>
+        <h2 class="vt-title">June — September 2026</h2>
+        <p class="vt-sub">A single line of work: one focused language tool that gradually became a set of experiments across different subjects and domains.</p>
+      </div>
+      <div class="vt-months">
+        <div class="vt-month">
+          <div class="vt-month-label">June 2026</div>
+          <div class="vt-month-nodes">
+            <button class="vt-node" data-i="0"><span class="vt-node-num">01</span><span>IELTS Speaking</span></button>
+            <button class="vt-node" data-i="1"><span class="vt-node-num">02</span><span>Learning Games</span></button>
+          </div>
+        </div>
+        <div class="vt-month">
+          <div class="vt-month-label">July 2026</div>
+          <div class="vt-month-nodes">
+            <button class="vt-node" data-i="2"><span class="vt-node-num">03</span><span>Mother Tongue</span></button>
+          </div>
+        </div>
+        <div class="vt-month is-hub">
+          <div class="vt-month-label">August 2026 · Turning point</div>
+          <div class="vt-month-nodes">
+            <button class="vt-node vt-node-hub" data-i="3"><span class="vt-node-num">04</span><span>AION Workspace</span></button>
+          </div>
+        </div>
+        <div class="vt-month">
+          <div class="vt-month-label">September 2026</div>
+          <div class="vt-month-nodes">
+            <button class="vt-node" data-i="4"><span class="vt-node-num">05</span><span>CARIO</span></button>
+            <button class="vt-node" data-i="5"><span class="vt-node-num">06</span><span>Turan</span></button>
+            <button class="vt-node" data-i="6"><span class="vt-node-num">07</span><span>Vatan</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="vt-note">This timeline is conceptual — it shows how the projects relate in sequence and intent, not a claim that the applications are technically integrated.</p>
+    </div>
+  `;
+}
+
+function renderSummarySlide() {
+  const pos = [
+    { x: 110, y: 68 }, { x: 390, y: 68 }, { x: 670, y: 68 },
+    { x: 390, y: 200 },
+    { x: 110, y: 332 }, { x: 390, y: 332 }, { x: 670, y: 332 }
+  ];
+  const lines = [
+    { x1: 110, y1: 68,  x2: 390, y2: 68,  delay: 1, hub: false },
+    { x1: 390, y1: 68,  x2: 670, y2: 68,  delay: 2, hub: false },
+    { x1: 110, y1: 68,  x2: 390, y2: 200, delay: 3, hub: true  },
+    { x1: 390, y1: 68,  x2: 390, y2: 200, delay: 4, hub: true  },
+    { x1: 670, y1: 68,  x2: 390, y2: 200, delay: 5, hub: true  },
+    { x1: 390, y1: 200, x2: 110, y2: 332, delay: 6, hub: true  },
+    { x1: 390, y1: 200, x2: 390, y2: 332, delay: 7, hub: true  },
+    { x1: 390, y1: 200, x2: 670, y2: 332, delay: 8, hub: true  },
+    { x1: 110, y1: 332, x2: 390, y2: 332, delay: 9, hub: false },
+    { x1: 390, y1: 332, x2: 670, y2: 332, delay: 9, hub: false }
+  ];
+  const linesSvg = lines.map(l => `
+    <line class="vs-line${l.hub ? ' hub' : ''}"
+      x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}"
+      data-delay="${l.delay}" />
+  `).join('');
+  const nodes = APPS.map((a, i) => {
+    const xPct = (pos[i].x / 780 * 100).toFixed(2);
+    const yPct = (pos[i].y / 400 * 100).toFixed(2);
+    const hub = a.featured ? ' hub' : '';
+    return `
+      <button class="vs-node${hub}" data-i="${i}" style="--x:${xPct}%; --y:${yPct}%" aria-label="${esc(a.name)}">
+        <span class="vs-node-dot"></span>
+        <span class="vs-node-num">${String(a.number).padStart(2, '0')}</span>
+        <span class="vs-node-label">${esc(a.short)}</span>
+      </button>
+    `;
+  }).join('');
+  return `
+    <div class="slide-inner" data-view="summary">
+      <div class="summary-wrap">
+        <div class="vs-header">
+          <div class="vs-eyebrow">Retrospective</div>
+          <h2 class="vs-title">Seven apps. <em>One evolution.</em></h2>
+        </div>
+        <div class="vs-network">
+          <svg class="vs-svg" viewBox="0 0 780 400" preserveAspectRatio="none" aria-hidden="true">
+            <circle class="vs-halo" cx="390" cy="200" r="120" />
+            ${linesSvg}
+          </svg>
+          ${nodes}
+        </div>
+        <div class="vs-conclusion">
+          <div class="vs-point">
+            <span class="vs-month">June</span>
+            <span class="vs-point-text">One educational application.</span>
+          </div>
+          <div class="vs-point">
+            <span class="vs-month">July</span>
+            <span class="vs-point-text">Broader experimentation.</span>
+          </div>
+          <div class="vs-point">
+            <span class="vs-month">August</span>
+            <span class="vs-point-text">AION emerges as the workspace concept.</span>
+          </div>
+          <div class="vs-point">
+            <span class="vs-month">September</span>
+            <span class="vs-point-text">Multiple domains and applications.</span>
+          </div>
+        </div>
+        <blockquote class="vs-quote">
+          <span class="vs-quote-line">The goal was never to build seven unrelated apps.</span>
+          <span class="vs-quote-line">It was to learn how to build <em>systems</em>.</span>
+        </blockquote>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   NUMBER ROLL — starts strips at fromIndex, animates to target
+   ============================================================ */
+function initRollingNumbers(slideEl) {
+  const strips = slideEl.querySelectorAll('.num-strip');
+  strips.forEach(strip => {
+    const target = parseInt(strip.dataset.target, 10);
+    if (Number.isNaN(target)) return;
+
+    if (reducedMotion) {
+      strip.style.transition = 'none';
+      strip.style.transform = `translateY(${-target * 100}%)`;
+      return;
+    }
+
+    // Next frame: apply target so the CSS transition animates it
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        strip.style.transform = `translateY(${-target * 100}%)`;
+      });
+    });
+  });
+}
+
+/* ============================================================
+   TRANSITION CONTROLLER
+   ============================================================ */
+async function transition(html, { direction = 1, duration = 780, fromIndex = null } = {}) {
+  const enterSide = direction > 0 ? 'right' : 'left';
+  const exitSide = direction > 0 ? 'left' : 'right';
+
+  const newSlide = document.createElement('div');
+  newSlide.className = 'slide';
+  newSlide.dataset.state = 'entering';
+  newSlide.dataset.enter = enterSide;
+
+  if (html.includes('data-view="app"')) newSlide.classList.add('has-parallax');
+  if (html.includes('is-hub')) newSlide.classList.add('is-hub');
+
+  newSlide.innerHTML = html;
+
+  const oldSlide = els.stageSlot.firstElementChild;
+  if (oldSlide) {
+    oldSlide.dataset.state = 'exiting';
+    oldSlide.dataset.exit = exitSide;
+  }
+
+  els.stageSlot.appendChild(newSlide);
+  wireSlideInteractions(newSlide);
+  void newSlide.offsetWidth;
+
+  requestAnimationFrame(() => {
+    newSlide.dataset.state = 'entered';
+    delete newSlide.dataset.enter;
+  });
+
+  // Start the rolling number at fromIndex, then animate to target
+  if (fromIndex !== null) initRollingNumbers(newSlide);
+
+  const cleanupDelay = reducedMotion ? 80 : duration;
+  await wait(cleanupDelay);
+
+  if (oldSlide && oldSlide.parentNode === els.stageSlot) oldSlide.remove();
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+async function goToApp(index, { direction } = {}) {
+  if (state.busy) return;
+  if (index < 0 || index >= APPS.length) return;
+
+  const dir = (typeof direction === 'number')
+    ? direction
+    : (index > state.index ? 1 : -1);
+
+  state.busy = true;
+  try {
+    const previousView = state.view;
+    const fromIndex = (previousView === 'app') ? state.index : index;
+
+    state.view = 'app';
+    state.index = index;
+    state.visited.add(index);
+
+    updateShellMode();
+    updateTimeline();
+    updateBgForApp(index);
+    updateBgGlow(state.view);
+
+    if (previousView === 'app' && !reducedMotion) triggerSweep();
+
+    await transition(renderAppSlide(index, fromIndex), {
+      direction: dir,
+      fromIndex
+    });
+  } finally {
+    state.busy = false;
+  }
+}
+
+async function goToTimeline() {
+  if (state.busy) return;
+  if (state.view === 'timeline') return;
+  state.busy = true;
+  try {
+    state.view = 'timeline';
+    updateShellMode();
+    updateTimeline();
+    updateBgGlow(state.view);
+    await transition(renderTimelineSlide(), { direction: 1 });
+  } finally {
+    state.busy = false;
+  }
+}
+
+async function goToSummary() {
+  if (state.busy) return;
+  if (state.view === 'summary') return;
+  state.busy = true;
+  try {
+    state.view = 'summary';
+    updateShellMode();
+    updateTimeline();
+    updateBgGlow(state.view);
+    await transition(renderSummarySlide(), { direction: 1 });
+  } finally {
+    state.busy = false;
+  }
+}
+
+/* ============================================================
+   SHELL STATE
+   ============================================================ */
+function updateShellMode() {
+  const isApp = state.view === 'app';
+  els.stage.classList.toggle('view-scroll', !isApp);
+  els.timeline.classList.toggle('hidden', !isApp);
+  els.navTimeline.classList.toggle('active', state.view === 'timeline');
+  els.navSummary.classList.toggle('active', state.view === 'summary');
+}
+
+function updateTimeline() {
+  const nodes = els.tlTrack.querySelectorAll('.tl-node');
+  nodes.forEach((node, i) => {
+    const isActive = state.view === 'app' && i === state.index;
+    const isVisited = state.visited.has(i) && !isActive;
+    node.classList.toggle('active', isActive);
+    node.classList.toggle('visited', isVisited);
+    if (isActive) node.setAttribute('aria-current', 'true');
+    else node.removeAttribute('aria-current');
+  });
+  requestAnimationFrame(updateFill);
+}
+
+function updateFill() {
+  const nodes = els.tlTrack.querySelectorAll('.tl-node');
+  const active = nodes[state.index];
+  if (!active) return;
+  const trackRect = els.tlTrack.getBoundingClientRect();
+  const activeRect = active.getBoundingClientRect();
+  const activeCenterX = activeRect.left + activeRect.width / 2 - trackRect.left;
+  const railLeft = parseFloat(
+    getComputedStyle(els.tlTrack).getPropertyValue('--rail-left')
+  ) || 0;
+  const width = Math.max(0, activeCenterX - railLeft);
+  els.tlFill.style.width = width + 'px';
+}
+
+function updateRailGeometry() {
+  const nodes = els.tlTrack.querySelectorAll('.tl-node');
+  if (nodes.length < 2) return;
+  const trackRect = els.tlTrack.getBoundingClientRect();
+  const firstRect = nodes[0].getBoundingClientRect();
+  const lastRect = nodes[nodes.length - 1].getBoundingClientRect();
+  const left = (firstRect.left + firstRect.width / 2) - trackRect.left;
+  const right = trackRect.right - (lastRect.left + lastRect.width / 2);
+  els.tlTrack.style.setProperty('--rail-left', left + 'px');
+  els.tlTrack.style.setProperty('--rail-right', right + 'px');
+}
+
+function scrollTimelineToActive() {
+  const active = els.tlTrack.querySelector('.tl-node.active');
+  if (!active) return;
+  if (els.tlTrack.scrollWidth <= els.tlTrack.clientWidth) return;
+  const trackRect = els.tlTrack.getBoundingClientRect();
+  const activeRect = active.getBoundingClientRect();
+  const offset = (activeRect.left + activeRect.width / 2) - (trackRect.left + trackRect.width / 2);
+  els.tlTrack.scrollBy({ left: offset, behavior: reducedMotion ? 'auto' : 'smooth' });
+}
+
+/* ============================================================
+   TIMELINE BUILD
+   ============================================================ */
+function buildTimeline() {
+  APPS.forEach((app, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tl-node';
+    btn.dataset.i = i;
+    btn.setAttribute('aria-label', `${String(i + 1).padStart(2, '0')} ${app.name}`);
+    btn.innerHTML = `
+      <span class="tl-num">${String(app.number).padStart(2, '0')}</span>
+      <span class="tl-name">${esc(app.short)}</span>
+    `;
+    btn.addEventListener('click', () => {
+      const dir = i > state.index ? 1 : (i < state.index ? -1 : 1);
+      goToApp(i, { direction: dir });
+    });
+    els.tlTrack.appendChild(btn);
+  });
+}
+
+/* ============================================================
+   SWEEP / BG
+   ============================================================ */
+function triggerSweep() {
+  if (reducedMotion) return;
+  els.sweep.classList.remove('run');
+  void els.sweep.offsetWidth;
+  els.sweep.classList.add('run');
+}
+
+function updateBgForApp(index) {
+  const accentStrength = index === 3 ? 1.3 : 1;
+  const opacity = 0.07 * accentStrength;
+  els.bgGlow.style.background =
+    `radial-gradient(50% 50% at 50% 50%, rgba(92, 157, 255, ${opacity}) 0%, transparent 70%)`;
+}
+
+function updateBgGlow(view) {
+  els.bgGlow.classList.toggle('intense', view === 'summary');
+}
+
+/* ============================================================
+   SLIDE INTERACTIONS
+   ============================================================ */
+function wireSlideInteractions(slideEl) {
+  slideEl.querySelectorAll('[data-i]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = parseInt(btn.dataset.i, 10);
+      if (Number.isNaN(i)) return;
+      const dir = i > state.index ? 1 : (i < state.index ? -1 : 1);
+      goToApp(i, { direction: dir });
+    });
+  });
+}
+
+/* ============================================================
+   PARALLAX — subtle mouse tracking on hero number
+   ============================================================ */
+let parallaxX = 0, parallaxY = 0;
+let currentParallaxX = 0, currentParallaxY = 0;
+let parallaxRunning = false;
+
+function onMouseMove(e) {
+  const w = window.innerWidth, h = window.innerHeight;
+  parallaxX = (e.clientX / w - 0.5) * 2;
+  parallaxY = (e.clientY / h - 0.5) * 2;
+}
+
+function parallaxLoop() {
+  if (!parallaxRunning) return;
+  currentParallaxX += (parallaxX - currentParallaxX) * 0.06;
+  currentParallaxY += (parallaxY - currentParallaxY) * 0.06;
+
+  const numEl = els.stageSlot.querySelector('.hero-num');
+  if (numEl) {
+    numEl.style.transform =
+      `translate(${currentParallaxX * -6}px, ${currentParallaxY * -4}px)`;
+  }
+  requestAnimationFrame(parallaxLoop);
+}
+
+if (!reducedMotion) {
+  window.addEventListener('mousemove', onMouseMove, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      parallaxRunning = false;
+    } else if (!parallaxRunning) {
+      parallaxRunning = true;
+      parallaxLoop();
+    }
+  });
+  parallaxRunning = true;
+  parallaxLoop();
+}
+
+/* ============================================================
+   WHEEL
+   ============================================================ */
+let wheelLast = 0;
+const WHEEL_GAP = 950;
+const WHEEL_MIN = 18;
+
+function onWheel(e) {
+  if (openingVisible) return;
+  if (state.busy) return;
+  if (state.view !== 'app' && state.view !== 'summary') return;
+
+  e.preventDefault();
+
+  const now = performance.now();
+  if (now - wheelLast < WHEEL_GAP) return;
+
+  const dy = e.deltaY;
+  if (Math.abs(dy) < WHEEL_MIN) return;
+
+  wheelLast = now;
+  const dir = dy > 0 ? 1 : -1;
+
+  if (state.view === 'summary') {
+    if (dir < 0) goToApp(APPS.length - 1, { direction: -1 });
+    return;
+  }
+
+  const next = state.index + dir;
+  if (next >= 0 && next < APPS.length) {
+    goToApp(next, { direction: dir });
+  } else if (next >= APPS.length) {
+    goToSummary();
+  }
+}
+
+document.addEventListener('wheel', onWheel, { passive: false });
+
+/* ============================================================
+   TOUCH
+   ============================================================ */
+let touchStart = null;
+
+document.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    touchStart = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      t: performance.now()
+    };
+  }
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  if (!touchStart) return;
+  const st = touchStart;
+  touchStart = null;
+  if (openingVisible || state.busy) return;
+  if (state.view !== 'app' && state.view !== 'summary') return;
+
+  const t = e.changedTouches[0];
+  const dx = st.x - t.clientX;
+  const dy = st.y - t.clientY;
+  const dt = performance.now() - st.t;
+  if (dt > 800) return;
+
+  const absX = Math.abs(dx);
+  const absY = Math.abs(dy);
+  const threshold = 46;
+
+  if (state.view === 'summary') {
+    if (dy < -threshold) goToApp(APPS.length - 1, { direction: -1 });
+    return;
+  }
+
+  if (absY > absX && absY > threshold) {
+    const dir = dy > 0 ? 1 : -1;
+    const next = state.index + dir;
+    if (next >= 0 && next < APPS.length) {
+      goToApp(next, { direction: dir });
+    } else if (dir > 0) {
+      goToSummary();
+    }
+  } else if (absX > threshold) {
+    const dir = dx > 0 ? 1 : -1;
+    const next = state.index + dir;
+    if (next >= 0 && next < APPS.length) {
+      goToApp(next, { direction: dir });
+    }
+  }
+}, { passive: true });
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+let openingVisible = true;
+let openingTimer = null;
+
+function dismissOpening() {
+  if (!openingVisible) return;
+  openingVisible = false;
+  if (openingTimer) clearTimeout(openingTimer);
+  els.opening.classList.add('hide');
+  els.shell.classList.add('ready');
+  setTimeout(() => {
+    if (els.opening.parentNode) els.opening.parentNode.removeChild(els.opening);
+  }, 900);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key >= '1' && e.key <= '7') {
+    const idx = parseInt(e.key, 10) - 1;
+    if (idx < APPS.length) {
+      e.preventDefault();
+      if (openingVisible) dismissOpening();
+      const dir = idx > state.index ? 1 : (idx < state.index ? -1 : 1);
+      goToApp(idx, { direction: dir });
+    }
+    return;
+  }
+
+  if (e.key === 'Escape') {
+    if (openingVisible) dismissOpening();
+    e.preventDefault();
+    goToTimeline();
+    return;
+  }
+
+  if (openingVisible) { dismissOpening(); return; }
+
+  switch (e.key) {
+    case 'ArrowRight':
+    case 'ArrowDown':
+      e.preventDefault();
+      if (state.view === 'app') {
+        if (state.index < APPS.length - 1) goToApp(state.index + 1, { direction: 1 });
+        else goToSummary();
+      } else if (state.view === 'timeline') {
+        goToApp(0, { direction: 1 });
+      } else {
+        goToApp(0, { direction: -1 });
+      }
+      break;
+    case 'ArrowLeft':
+    case 'ArrowUp':
+      e.preventDefault();
+      if (state.view === 'app') {
+        if (state.index > 0) goToApp(state.index - 1, { direction: -1 });
+      } else if (state.view === 'summary') {
+        goToTimeline();
+      } else if (state.view === 'timeline') {
+        goToApp(APPS.length - 1, { direction: -1 });
+      }
+      break;
+    case ' ':
+    case 'Enter':
+      e.preventDefault();
+      if (state.view === 'app') {
+        if (state.index < APPS.length - 1) goToApp(state.index + 1, { direction: 1 });
+        else goToSummary();
+      } else if (state.view === 'timeline') {
+        goToApp(0, { direction: 1 });
+      } else {
+        goToApp(0, { direction: -1 });
+      }
+      break;
+    case 'Home':
+      e.preventDefault();
+      goToApp(0, { direction: -1 });
+      break;
+    case 'End':
+      e.preventDefault();
+      goToApp(APPS.length - 1, { direction: 1 });
+      break;
+  }
+});
+
+/* ============================================================
+   OPENING DISMISS
+   ============================================================ */
+document.addEventListener('click', () => {
+  if (openingVisible) dismissOpening();
+});
+
+/* ============================================================
+   HEADER NAV
+   ============================================================ */
+els.navTimeline.addEventListener('click', () => {
+  if (state.view === 'timeline') return;
+  goToTimeline();
+});
+
+els.navSummary.addEventListener('click', () => {
+  if (state.view === 'summary') return;
+  goToSummary();
+});
+
+/* ============================================================
+   RESIZE
+   ============================================================ */
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    updateRailGeometry();
+    updateFill();
+    scrollTimelineToActive();
+  }, 140);
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+async function boot() {
+  buildTimeline();
+  updateShellMode();
+  updateTimeline();
+  updateBgForApp(0);
+  updateBgGlow('app');
+
+  const firstSlide = document.createElement('div');
+  firstSlide.className = 'slide has-parallax';
+  firstSlide.dataset.state = 'entered';
+  firstSlide.innerHTML = renderAppSlide(0, 0);
+  els.stageSlot.appendChild(firstSlide);
+  wireSlideInteractions(firstSlide);
+
+  requestAnimationFrame(() => {
+    updateRailGeometry();
+    updateFill();
+  });
+
+  const openingDuration = reducedMotion ? 500 : 1900;
+  openingTimer = setTimeout(dismissOpening, openingDuration);
+}
+
+boot();
+</script>
+</body>
+</html>
